@@ -1,6 +1,6 @@
 # StarkIPC
 
-Swift utilities for sending JSON requests and responses over Unix sockets between processes running as the same user.
+Swift library for JSON messaging over Unix sockets on macOS.
 
 ## Requirements
 
