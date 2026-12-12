@@ -2,13 +2,26 @@
 
 Swift utilities for sending JSON requests and responses over Unix sockets between processes running as the same user.
 
-Requires Swift 6.4 or later and macOS 26 or later.
+## Requirements
 
-See the [documentation](docs/index.md) for an overview and the [API reference](docs/api/index.md) for types, methods, and transport behavior.
+- macOS 26 or later
+- Swift 6.4 or later
+
+## Installation
+
+Add `stark-ipc` to your `Package.swift` dependencies and link `StarkIPC` to your target:
+
+```swift
+dependencies: [
+  .package(url: "https://github.com/starkwm/stark-ipc.git", from: "0.0.6")
+]
+```
+
+```swift
+.product(name: "StarkIPC", package: "stark-ipc")
+```
 
 ## Usage
-
-Add `https://github.com/starkwm/stark-ipc.git` as a Swift package dependency and link the `StarkIPC` product to your target.
 
 ### Start a server
 
@@ -60,4 +73,25 @@ The client is synchronous. Use each instance from one caller. Use `receiveLine()
 
 For subscriptions, return a `SocketReply` with `keepOpen: true` and send updates with `server.publish(_:)`. Create the client with `streaming: true` to disable its receive timeout, then receive each update on the same connection.
 
-`ControlRequest`, `ControlResponse` and `JSONValue` provide a shared message format. You can also use your own request and response types. Server requests must conform to `Decodable & Sendable`, and responses to `Encodable & Sendable`.
+`ControlRequest`, `ControlResponse`, and `JSONValue` provide a shared message format. You can also use your own request and response types. Server requests must conform to `Decodable & Sendable`, and responses to `Encodable & Sendable`.
+
+## Documentation
+
+Browse the [documentation index](docs/index.md):
+
+- [Getting started](docs/getting-started.md): requirements and package setup.
+- [Connections and subscriptions](docs/connections.md): message framing, connection lifetime, timeouts, and limits.
+- [API reference](docs/api/index.md): public types, methods, and transport behaviour.
+
+## Development
+
+```sh
+make lint
+make test
+```
+
+Run `make format` to format source files.
+
+## License
+
+BSD 3-Clause. See [LICENSE](LICENSE).
