@@ -1,3 +1,7 @@
+<p align="center">
+    <img src="docs/stark-ipc-banner.png" alt="stark-ipc" width="600">
+</p>
+
 # StarkIPC
 
 Swift library for JSON messaging over Unix sockets on macOS.
